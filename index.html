@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -34,7 +34,7 @@
     model-viewer {
       display: block;
       width: 100%;
-      height: 70vh;
+      height: 65vh;
       background: #f5faf3;
     }
 
@@ -43,7 +43,7 @@
       visibility: visible !important;
       opacity: 1 !important;
       background: #287a42 !important;
-      color: #ffffff !important;
+      color: white !important;
       border: none !important;
       padding: 14px 25px !important;
       border-radius: 10px !important;
@@ -63,13 +63,47 @@
       margin: 10px;
     }
 
+    /* Disease Guide Section */
+
+    #disease-info {
+      background: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    #disease-info h2 {
+      font-size: 23px;
+      margin-top: 5px;
+    }
+
+    select {
+      width: 90%;
+      max-width: 350px;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #287a42;
+      margin: 15px;
+    }
+
+    #details {
+      background: #f0f8ef;
+      padding: 15px;
+      border-radius: 10px;
+      color: #245c35;
+      line-height: 1.7;
+      text-align: left;
+    }
+
     @media screen and (max-width: 768px) {
       h2 {
         font-size: 23px;
       }
 
       model-viewer {
-        height: 65vh;
+        height: 55vh;
       }
 
       #arButton {
@@ -86,6 +120,7 @@
   <p>Explore the 3D plant model</p>
 
   <!-- 3D ARECANUT MODEL -->
+
   <model-viewer
     id="arecanutViewer"
     src="./arecanut.glb"
@@ -96,17 +131,42 @@
     auto-rotate
     shadow-intensity="1"
     exposure="1">
-
   </model-viewer>
 
   <!-- AR BUTTON -->
+
   <button id="arButton" type="button">
     📱 View in AR
   </button>
 
   <p id="statusMessage"></p>
 
+  <!-- DISEASE INFORMATION GUIDE -->
+
+  <div id="disease-info">
+
+    <h2>🌿 Arecanut Disease Guide</h2>
+
+    <p>Select a disease to view its symptoms and management.</p>
+
+    <select id="disease" onchange="showDisease()">
+
+      <option value="healthy">Healthy Plant</option>
+
+      <option value="yellow">Yellow Leaf Disease</option>
+
+      <option value="mahali">Mahali / Fruit Rot</option>
+
+      <option value="stem">Stem Bleeding Disease</option>
+
+    </select>
+
+    <div id="details"></div>
+
+  </div>
+
   <script>
+
     const viewer = document.getElementById("arecanutViewer");
     const arButton = document.getElementById("arButton");
     const statusMessage = document.getElementById("statusMessage");
@@ -131,7 +191,68 @@
       }
 
     });
+
+    function showDisease() {
+
+      const disease = document.getElementById("disease").value;
+      const details = document.getElementById("details");
+
+      if (disease === "healthy") {
+
+        details.innerHTML = `
+          <h3>🌱 Healthy Arecanut Plant</h3>
+          <b>Symptoms:</b> Green leaves and normal growth.<br>
+          <b>Care:</b> Maintain proper watering, drainage,
+          balanced nutrition and regular monitoring.
+        `;
+
+      }
+
+      else if (disease === "yellow") {
+
+        details.innerHTML = `
+          <h3>🟡 Yellow Leaf Disease</h3>
+          <b>Symptoms:</b> Yellowing of leaves, reduced growth
+          and declining plant vigour.<br>
+          <b>Management:</b> Get the disease confirmed by an
+          agricultural expert. Follow recommended nutrient
+          management and local agricultural practices.
+        `;
+
+      }
+
+      else if (disease === "mahali") {
+
+        details.innerHTML = `
+          <h3>🍂 Mahali / Fruit Rot</h3>
+          <b>Symptoms:</b> Water-soaked lesions on nuts,
+          fruit rot and premature fruit fall.<br>
+          <b>Management:</b> Improve drainage, remove infected
+          plant material and follow locally recommended
+          fungicide practices under agricultural guidance.
+        `;
+
+      }
+
+      else if (disease === "stem") {
+
+        details.innerHTML = `
+          <h3>🌴 Stem Bleeding Disease</h3>
+          <b>Symptoms:</b> Reddish-brown liquid oozing from
+          the stem with possible tissue damage.<br>
+          <b>Management:</b> Seek diagnosis from an agricultural
+          expert. Follow recommended sanitation and
+          disease-management practices.
+        `;
+
+      }
+
+    }
+
+    showDisease();
+
   </script>
 
 </body>
 </html>
+```
