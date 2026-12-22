@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Arecanut AR Viewer</title>
+
+  <!-- Load Google Model Viewer -->
+  <script type="module"
+    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
+  <style>
+    /* PAGE DESIGN */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eaf5e9;
+      text-align: center;
+    }
+
+    /* HEADING */
+    h2 {
+      color: #245c35;
+      margin-top: 25px;
+      font-size: 28px;
+    }
+
+    /* DESCRIPTION */
+    p {
+      color: #49634d;
+      font-size: 16px;
+    }
+
+    /* 3D MODEL VIEWER */
+    model-viewer {
+      display: block;
+      width: 100%;
+      height: 70vh;
+      background: #f5faf3;
+    }
+
+    /* AR BUTTON - ALWAYS VISIBLE */
+    #arButton {
+      display: inline-flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+
+      background: #287a42 !important;
+      color: #ffffff !important;
+
+      border: none !important;
+      padding: 14px 25px !important;
+      border-radius: 10px !important;
+
+      font-size: 16px !important;
+      font-weight: bold !important;
+
+      margin: 20px auto !important;
+      cursor: pointer !important;
+    }
+
+    /* BUTTON HOVER */
+    #arButton:hover {
+      background: #18572d !important;
+    }
+
+    /* STATUS MESSAGE */
+    #statusMessage {
+      color: #245c35;
+      font-size: 15px;
+      margin: 10px;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media screen and (max-width: 768px) {
+      h2 {
+        font-size: 23px;
+      }
+
+      model-viewer {
+        height: 65vh;
+      }
+
+      #arButton {
+        width: 85%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- WEBSITE HEADING -->
+  <h2>🌴 Arecanut AR Viewer</h2>
+
+  <p>Explore the 3D plant model</p>
+
+  <!-- 3D ARECANUT MODEL -->
+  <model-viewer
+    id="arecanutViewer"
+    src="models/arecanut.glb"
+    alt="Arecanut plant 3D model"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    shadow-intensity="1"
+    exposure="1">
+
+  </model-viewer>
+
+  <!-- VISIBLE AR BUTTON -->
+  <button id="arButton" type="button">
+    📱 View in AR
+  </button>
+
+  <!-- STATUS MESSAGE -->
+  <p id="statusMessage"></p>
+
+  <!-- AR BUTTON FUNCTION -->
+  <script>
+    const viewer = document.getElementById("arecanutViewer");
+    const arButton = document.getElementById("arButton");
+    const statusMessage = document.getElementById("statusMessage");
+
+    arButton.addEventListener("click", async function () {
+
+      if (viewer.canActivateAR) {
+
+        try {
+          await viewer.activateAR();
+        } catch (error) {
+          statusMessage.textContent =
+            "Unable to open AR. Please try again.";
+        }
+
+      } else {
+
+        statusMessage.textContent =
+          "AR is not supported on this device or browser. Please use a compatible mobile device.";
+
+      }
+
+    });
+  </script>
+
+</body>
+</html>
