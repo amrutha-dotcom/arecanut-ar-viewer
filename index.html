@@ -63,8 +63,6 @@
       margin: 10px;
     }
 
-    /* Disease Guide Section */
-
     #disease-info {
       background: white;
       margin: 20px;
@@ -147,17 +145,30 @@
 
     <h2>🌿 Arecanut Disease Guide</h2>
 
-    <p>Select a disease to view its symptoms and management.</p>
+    <p>
+      AI detected category is selected automatically.
+      You can also select a category manually.
+    </p>
 
     <select id="disease" onchange="showDisease()">
 
-      <option value="healthy">Healthy Plant</option>
+      <option value="Bud Borer">Bud Borer</option>
 
-      <option value="yellow">Yellow Leaf Disease</option>
+      <option value="Healthy Foot">Healthy Foot</option>
 
-      <option value="mahali">Mahali / Fruit Rot</option>
+      <option value="Healthy Leaf">Healthy Leaf</option>
 
-      <option value="stem">Stem Bleeding Disease</option>
+      <option value="Healthy Nut">Healthy Nut</option>
+
+      <option value="Healthy Trunk">Healthy Trunk</option>
+
+      <option value="Mahali_Koleroga">Mahali / Koleroga</option>
+
+      <option value="Stem Cracking">Stem Cracking</option>
+
+      <option value="Stem Bleeding">Stem Bleeding</option>
+
+      <option value="Yellow Leaf Disease">Yellow Leaf Disease</option>
 
     </select>
 
@@ -170,6 +181,8 @@
     const viewer = document.getElementById("arecanutViewer");
     const arButton = document.getElementById("arButton");
     const statusMessage = document.getElementById("statusMessage");
+
+    // AR BUTTON FUNCTION
 
     arButton.addEventListener("click", async function () {
 
@@ -192,62 +205,124 @@
 
     });
 
+    // DISEASE INFORMATION FUNCTION
+
     function showDisease() {
 
       const disease = document.getElementById("disease").value;
       const details = document.getElementById("details");
 
-      if (disease === "healthy") {
+      if (disease === "Bud Borer") {
 
         details.innerHTML = `
-          <h3>🌱 Healthy Arecanut Plant</h3>
-          <b>Symptoms:</b> Green leaves and normal growth.<br>
-          <b>Care:</b> Maintain proper watering, drainage,
-          balanced nutrition and regular monitoring.
+          <h3>🐛 Bud Borer</h3>
+          <b>Symptoms:</b> Damage to the central bud
+          and young unopened leaves.<br>
+          <b>Management:</b> Inspect affected palms and
+          seek agricultural expert guidance for suitable
+          pest management.
         `;
 
       }
 
-      else if (disease === "yellow") {
+      else if (
+        disease === "Healthy Foot" ||
+        disease === "Healthy Leaf" ||
+        disease === "Healthy Nut" ||
+        disease === "Healthy Trunk"
+      ) {
 
         details.innerHTML = `
-          <h3>🟡 Yellow Leaf Disease</h3>
-          <b>Symptoms:</b> Yellowing of leaves, reduced growth
-          and declining plant vigour.<br>
-          <b>Management:</b> Get the disease confirmed by an
-          agricultural expert. Follow recommended nutrient
-          management and local agricultural practices.
+          <h3>🌱 ${disease}</h3>
+          <b>Condition:</b> Healthy category predicted
+          by the AI model.<br>
+          <b>Care:</b> Maintain proper watering,
+          drainage, balanced nutrition and regular
+          monitoring of the plant.
         `;
 
       }
 
-      else if (disease === "mahali") {
+      else if (disease === "Mahali_Koleroga") {
 
         details.innerHTML = `
-          <h3>🍂 Mahali / Fruit Rot</h3>
+          <h3>🍂 Mahali / Koleroga (Fruit Rot)</h3>
           <b>Symptoms:</b> Water-soaked lesions on nuts,
           fruit rot and premature fruit fall.<br>
-          <b>Management:</b> Improve drainage, remove infected
-          plant material and follow locally recommended
-          fungicide practices under agricultural guidance.
+          <b>Management:</b> Improve drainage, remove
+          infected plant material and follow locally
+          recommended disease-management practices
+          under agricultural guidance.
         `;
 
       }
 
-      else if (disease === "stem") {
+      else if (disease === "Stem Cracking") {
 
         details.innerHTML = `
-          <h3>🌴 Stem Bleeding Disease</h3>
-          <b>Symptoms:</b> Reddish-brown liquid oozing from
-          the stem with possible tissue damage.<br>
-          <b>Management:</b> Seek diagnosis from an agricultural
-          expert. Follow recommended sanitation and
+          <h3>🌴 Stem Cracking</h3>
+          <b>Symptoms:</b> Visible cracks or splits
+          on the trunk surface.<br>
+          <b>Management:</b> Get the cause assessed
+          by an agricultural expert. Maintain proper
+          plant care and avoid injury to the trunk.
+        `;
+
+      }
+
+      else if (disease === "Stem Bleeding") {
+
+        details.innerHTML = `
+          <h3>🌴 Stem Bleeding</h3>
+          <b>Symptoms:</b> Reddish-brown liquid
+          oozing from the stem with possible
+          tissue damage.<br>
+          <b>Management:</b> Seek expert diagnosis
+          and follow recommended sanitation and
           disease-management practices.
         `;
 
       }
 
+      else if (disease === "Yellow Leaf Disease") {
+
+        details.innerHTML = `
+          <h3>🟡 Yellow Leaf Disease</h3>
+          <b>Symptoms:</b> Yellowing of leaves,
+          reduced growth and declining plant vigour.<br>
+          <b>Management:</b> Get the disease confirmed
+          by an agricultural expert and follow
+          recommended nutrient management
+          and local agricultural practices.
+        `;
+
+      }
+
     }
+
+    // READ AI PREDICTION FROM URL
+
+    const urlParams = new URLSearchParams(window.location.search);
+
+    const predictedDisease = urlParams.get("disease");
+
+    const diseaseDropdown = document.getElementById("disease");
+
+    if (predictedDisease) {
+
+      const matchingOption = Array.from(
+        diseaseDropdown.options
+      ).find(option => option.value === predictedDisease);
+
+      if (matchingOption) {
+
+        diseaseDropdown.value = predictedDisease;
+
+      }
+
+    }
+
+    // DISPLAY SELECTED DISEASE INFORMATION
 
     showDisease();
 
